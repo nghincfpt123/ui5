@@ -1,0 +1,41 @@
+specVersion: "4.0"
+
+metadata:
+  name: ui5
+
+type: application
+
+framework:
+  name: OpenUI5
+  version: "1.142.0"
+  libraries:
+    - name: sap.m
+    - name: sap.ui.core
+    - name: themelib_sap_horizon
+
+builder:
+  resources:
+    excludes:
+      - "test/e2e/**"
+
+server:
+  customMiddleware:
+    - name: "@ui5/middleware-code-coverage"
+      afterMiddleware: compression
+      configuration:
+        excludePatterns:
+          - "resources/"
+          - "test/"
+
+    - name: ui5-middleware-livereload
+      afterMiddleware: compression
+
+    # ✅ PROXY KẾT NỐI SAP ABAP ODATA V2
+    - name: ui5-middleware-simpleproxy
+      afterMiddleware: compression
+      mountPath: /sap
+      configuration:
+        baseUri: "https://s35lp1.ucc.cit.tum.de:8100/sap"
+        rejectUnauthorized: false
+        username: "LEARN-275"
+        password: "Saigon@12345"

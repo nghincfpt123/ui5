@@ -1,0 +1,42 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		noDataText="No Name Found"
+		title="Select Product"
+		search=".onSearch"
+		searchPlaceholder="Search Products"
+		confirm=".onValueHelpDialogClose"
+		cancel=".onValueHelpDialogClose"
+		showClearButton="true"
+		items="{student>/}">
+          <ObjectListItem
+              title="{student>name}"  >
+          </ObjectListItem>
+        </SelectDialog>
+</core:FragmentDefinition>
+
+<!-- =======================  chọn 1 ===== -->
+
+<!-- <core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+
+    <SelectDialog
+        id="nameDialog"
+        title="Chọn Name"
+        noDataText="Không tìm thấy dữ liệu"
+        search=".onSearch"
+        confirm=".onValueHelpDialogClose"
+        cancel=".onValueHelpDialogClose"
+        items="{student>/}">
+
+        <items>
+            <StandardListItem
+                title="{student>name}"
+                description="{student>ID}"
+                icon="sap-icon://customer"
+                type="Active"/>
+        </items>
+
+    </SelectDialog>
+
+</core:FragmentDefinition> -->

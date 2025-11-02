@@ -1,0 +1,119 @@
+<mvc:View
+xmlns:m="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    controllerName="ui5.controller.Main"
+    displayBlock="true"
+    xmlns="sap.m"
+	core:require="{
+		formatter: 'ui5/model/formatter'
+	}">
+
+	<Page
+		title="{i18n>simpform}"
+		id="page">
+	   <content>            
+    	<f:SimpleForm id="SimpleFormToolbar"
+			editable="true"
+			layout="ResponsiveGridLayout"
+			labelSpanXL="4"
+			labelSpanL="3"
+			labelSpanM="4"
+			labelSpanS="12"
+			adjustLabelSpan="false"
+			emptySpanXL="0"
+			emptySpanL="4"
+			emptySpanM="0"
+			emptySpanS="0"
+			columnsXL="2"
+			columnsL="1"
+			columnsM="1"
+			singleContainerFullSize="false"
+			ariaLabelledBy="Title1" >
+			<f:toolbar>
+				<Toolbar id="TB1">
+					<!-- <Title id="Title1" text="Address"/> -->
+					<ToolbarSpacer />
+					<Button text="{i18n>edit}" type="Emphasized" icon="sap-icon://edit"/>
+					<Button text="{i18n>save}" type="Accept" icon="sap-icon://save" 
+					press="saveFunc" />
+				</Toolbar>
+			</f:toolbar>
+			<f:content>
+				<Toolbar ariaLabelledBy="Title2">
+					<Title id="Title2" text="Input"/>
+					<ToolbarSpacer />
+				</Toolbar>
+				<Label class="Lable" text="Name"  />
+				<Input id="Cname" placeholder="Name..."  required="true"  showValueHelp="true"  valueHelpRequest="f4Help"/>
+				<Label class="Lable" text="Description" />
+				<Input  id="desc"  required="true">
+				</Input>
+	
+				<Label class="Lable" text="Salary"  />
+				<Input  id="salary">
+					<layoutData>
+						<l:GridData span="XL2 L1 M3 S4" />
+					</layoutData>
+				</Input>
+
+				<Label class="Lable" text="Sex" />
+				<Select id="country" selectedKey="{Country}">
+					<items>
+						<core:Item text="Female" key="F"/>
+						<core:Item text="Male" key="M"/>
+					</items>
+				</Select>
+	
+			</f:content>
+		</f:SimpleForm>    
+
+	<m:Table items="{oJson>/}">
+    <m:columns>
+        <m:Column><m:Text text="Vendor ID" /></m:Column>
+        <m:Column><m:Text text="Vendor Name" /></m:Column>
+        <m:Column><m:Text text="Location" /></m:Column>
+        <m:Column><m:Text text="Product Type" /></m:Column>
+		   <m:Column><m:Text text="New Column" /></m:Column>
+        <m:Column><m:Text text="Email" /></m:Column>
+        <m:Column><m:Text text="Phone No" /></m:Column>
+        <m:Column><m:Text text="Turnover" /></m:Column>
+        <m:Column><m:Text text="Start Date" /></m:Column>
+        <m:Column><m:Text text="Rating" /></m:Column>
+        <m:Column><m:Text text="Status" /></m:Column>
+     
+    </m:columns>
+
+    <m:items>
+        <m:ColumnListItem>
+            <m:cells>
+                <m:Text text="{oJson>VENDORID}" />
+                <m:Text text="{oJson>VENDORNAME}" />
+                <m:Text text="{oJson>LOCATION}" />
+                <m:Text text="{oJson>PRODUCTTYPE}" />
+			 <m:Text text="{oJson>newColumn}" />
+                <m:Text text="{oJson>EMAIL}" />
+                <m:Text text="{oJson>PHONENO}" />
+                <m:Text text="{oJson>TURNOVER}" />
+                <m:Text text="{
+                        path: 'oJson>STARTDATE',
+                        type: 'sap.ui.model.type.Date',
+                        formatOptions: { pattern: 'yyyy-MM-dd' }
+                    }" 
+                />
+                <m:Text text="{oJson>RATTING}" />
+                <m:Text text="{oJson>STATUS}" />
+               
+            </m:cells>
+        </m:ColumnListItem>
+    </m:items>
+</m:Table>
+
+
+
+        </content>
+	</Page>
+
+</mvc:View>

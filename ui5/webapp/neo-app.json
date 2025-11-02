@@ -1,0 +1,13 @@
+{
+  "welcomeFile": "index.html",
+  "routes": [
+    {
+      "path": "/sap/opu/odata/sap/",
+      "target": {
+        "type": "destination",
+        "name": "ZVENDOR_SRV"
+      },
+      "description": "Proxy to SAP OData Service"
+    }
+  ]
+}
